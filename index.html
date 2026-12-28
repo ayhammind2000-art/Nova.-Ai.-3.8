@@ -524,7 +524,7 @@ footer{text-align:center;color:#7897ae;font-size:11px;padding:20px}
    ضع مفتاحك مكان النص بين علامتي الاقتباس.
 =========================================== */
 
-const API_KEY = "AQ.Ab8RN6KomyTaBQzo5hlSAoViIqkPoCvJAsuIiOrOKTw77fyV2w";
+const API_KEY = localStorage.getItem("nova_api_key") || "";
 
 const MODEL = "gemini-4-live";
 const VOICE = "Kore";
@@ -2311,7 +2311,15 @@ window.addEventListener("beforeunload", () => {
     socket.close(1000, "Page closed");
   }
 });
-
+const keyBox=document.createElement("div");
+keyBox.style.cssText="position:fixed;bottom:10px;left:10px;right:10px;z-index:9999;background:#102237;border:1px solid #35dcff;border-radius:14px;padding:10px;display:flex;gap:8px";
+keyBox.innerHTML='<input id="apiKeyInput" type="password" placeholder="الصق مفتاح Gemini هنا" style="flex:1;margin:0"><button id="saveApiKey" class="primary">حفظ المفتاح</button>';
+document.body.appendChild(keyBox);
+document.getElementById("apiKeyInput").value=API_KEY;
+document.getElementById("saveApiKey").onclick=()=>{
+localStorage.setItem("nova_api_key",document.getElementById("apiKeyInput").value.trim());
+location.reload();
+};
 </script>
 </body>
 </html>
