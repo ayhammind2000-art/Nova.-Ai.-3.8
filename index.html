@@ -524,12 +524,12 @@ footer{text-align:center;color:#7897ae;font-size:11px;padding:20px}
    ضع مفتاحك مكان النص بين علامتي الاقتباس.
 =========================================== */
 
-const API_KEY = "";
-
-const MODEL = "gemini-4-live";
+const API_KEY = localStorage.getItem("nova_api_key") || "";
+const MODEL = "gemini-4-live"; 
 const VOICE = "Kore";
 
-const WS_URL = "wss://nova-proxy.ayham-mind2000.workers.dev";. 
+const WS_URL =
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
 
 /* ===========================================
    2. ELEMENTS
@@ -2310,7 +2310,19 @@ window.addEventListener("beforeunload", () => {
     socket.close(1000, "Page closed");
   }
 });
-
+if (!localStorage.getItem("nova_api_key")) {
+  const keyBox = document.createElement("div");
+  keyBox.style.cssText = "position:fixed;bottom:12px;left:12px;right:12px;z-index:9999;display:flex;gap:8px";
+  keyBox.innerHTML = '<input type="password" placeholder="حط مفتاح Gemini هون" style="flex:1;padding:12px;border-radius:10px"><button style="padding:12px 18px;border-radius:10px;background:#35dcff;font-weight:bold">حفظ</button>';
+  document.body.appendChild(keyBox);
+  keyBox.querySelector("button").onclick = () => {
+    const v = keyBox.querySelector("input").value.trim();
+    if (!v) return;
+    localStorage.setItem("nova_api_key", v);
+    keyBox.remove();
+    location.reload();
+  };
+}
 </script>
 </body>
 </html>
