@@ -2310,19 +2310,15 @@ window.addEventListener("beforeunload", () => {
     socket.close(1000, "Page closed");
   }
 });
-if (!localStorage.getItem("nova_api_key")) {
-  const keyBox = document.createElement("div");
-  keyBox.style.cssText = "position:fixed;bottom:12px;left:12px;right:12px;z-index:9999;display:flex;gap:8px";
-  keyBox.innerHTML = '<input type="password" placeholder="حط مفتاح Gemini هون" style="flex:1;padding:12px;border-radius:10px"><button style="padding:12px 18px;border-radius:10px;background:#35dcff;font-weight:bold">حفظ</button>';
-  document.body.appendChild(keyBox);
-  keyBox.querySelector("button").onclick = () => {
-    const v = keyBox.querySelector("input").value.trim();
-    if (!v) return;
-    localStorage.setItem("nova_api_key", v);
-    keyBox.remove();
-    location.reload();
-  };
-}
+const keyBox=document.createElement("div");
+keyBox.style.cssText="position:fixed;bottom:10px;left:10px;right:10px;z-index:9999;background:#102237;border:1px solid #35dcff;border-radius:14px;padding:10px;display:flex;gap:8px";
+keyBox.innerHTML='<input id="apiKeyInput" type="password" placeholder="الصق مفتاح Gemini هنا" style="flex:1;margin:0"><button id="saveApiKey" class="primary">حفظ المفتاح</button>';
+document.body.appendChild(keyBox);
+document.getElementById("apiKeyInput").value=API_KEY;
+document.getElementById("saveApiKey").onclick=()=>{
+localStorage.setItem("nova_api_key",document.getElementById("apiKeyInput").value.trim());
+location.reload();
+};
 </script>
 </body>
 </html>
