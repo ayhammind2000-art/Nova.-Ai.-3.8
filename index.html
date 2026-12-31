@@ -2320,5 +2320,36 @@ localStorage.setItem("nova_api_key",document.getElementById("apiKeyInput").value
 location.reload();
 };
 </script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+(function(){
+ var kb=document.getElementById("apiKeyInput");
+ if(kb)kb.parentElement.style.display="none";
+ var origSend=sendClientTurn;
+ sendClientTurn=function(text,record,extra){
+  if(text)text=text.split("أيهـم سلمان العِجْلَة").join(profile.name).split("انطق اسم العائلة العِجْلَة بكسر العين. ").join("");
+  return origSend(text,record,extra);
+ };
+ var btn=document.createElement("button");
+ btn.textContent="تسجيل خروج";
+ btn.style.cssText="position:fixed;top:10px;left:10px;z-index:9999;background:#d7415b;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700";
+ btn.onclick=function(){sessionStorage.clear();location.href="https://ayhammind2000-art.github.io/Nova_student/"};
+ document.body.appendChild(btn);
+ var me=sessionStorage.getItem("nova_current"),sess=sessionStorage.getItem("nova_session");
+ if(!me||me==="admin")return;
+ firebase.initializeApp({apiKey:"AIzaSyCU1KVVPrZCiZ-al43NQRv4IfZaEr5Tjx4",authDomain:"nova-studen.firebaseapp.com",databaseURL:"https://nova-studen-default-rtdb.firebaseio.com",projectId:"nova-studen",storageBucket:"nova-studen.firebasestorage.app",messagingSenderId:"144105090960",appId:"1:144105090960:web:7ec470d9765fb6e5664d15"});
+ var db=firebase.database();
+ setInterval(function(){
+  db.ref("students").once("value").then(function(snap){
+   var v=snap.val();if(!v)return;
+   var arr=Array.isArray(v)?v:Object.values(v);
+   var s=arr.find(function(x){return x.id===me});
+   if(!s||s.disabled||s.session!==sess){alert("تم تسجيل خروجك من المطور");sessionStorage.clear();location.href="https://ayhammind2000-art.github.io/Nova_student/";return}
+   s.lastSeen=Date.now();db.ref("students").set(arr);
+  });
+ },4000);
+})();
+</script>
 </body>
 </html>
